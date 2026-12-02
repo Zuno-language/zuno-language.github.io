@@ -1,0 +1,29 @@
+# Zuno
+
+> Zuno is a free iPhone app for learning Mandarin Chinese with the new HSK 3.0 standard, levels 1 to 9. Each word is learned on a flashcard, then used straight away in a short real-life conversation and in branching missions, spoken by four recorded voices. In English or French. Free, no ads, no subscription.
+
+Zuno teaches Mandarin Chinese the way it is spoken: real-life conversations first, the words you need second.
+
+## Key facts
+
+- App Store name: Zuno: Learn Chinese HSK 3.0 (https://apps.apple.com/app/id6823607267)
+- Platform: iPhone (iOS). No Android version yet.
+- Price: free. No ads, no subscription. Optional one-time purchases: a coffee for the maker, streak packs.
+- Levels: HSK 3.0 levels 1 to 9, with the official word lists: 10,057 words. HSK 1–3 are built in; HSK 4–9 download inside the app.
+- Content: 1,000+ short real-life conversations to translate line by line, 471 branching missions, character-first flashcards with pinyin, tones and spaced repetition.
+- Voices: four natural recorded voices for every conversation line, HSK 1 to 9.
+- Grading: translations are checked for meaning, not word for word.
+- Languages: interface, word meanings and translations in English or French. Simplified characters and pinyin.
+- Account: optional. Start as a guest; a free account syncs progress across devices and can be deleted any time in Settings.
+- Offline: works offline once a level is downloaded.
+- Placement test: yes, to start at your level. No mock HSK exams.
+- Availability: every country except mainland China.
+- Maker: Christopher Biguet.
+
+## Pages
+
+- [Home (English)](https://zunolanguages.com/): what Zuno is, how a lesson works, levels, pricing, FAQ
+- [Accueil (français)](https://zunolanguages.com/fr/): the same page in French
+- [Support](https://zunolanguages.com/support.html): contact (support@zunolanguages.com) and help
+- [Privacy policy](https://zunolanguages.com/privacy.html)
+- [Terms of use](https://zunolanguages.com/terms.html)

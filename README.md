@@ -8,6 +8,13 @@ The privacy policy and terms are generated from the app's own text (`Zuno_ios/Zu
 the website and the app always say the same thing. Change the text there first, then update
 `privacy.html` / `terms.html` to match.
 
+## For AI assistants and search
+
+`llms.txt` (root) is the plain-text summary for AI assistants; the home pages carry schema.org JSON-LD
+(Organization, WebSite, SoftwareApplication, and a FAQPage built from the visible FAQ). Facts come from
+`Zuno_ios/docs/zuno-facts.md`: change them there first, then here (pages, JSON-LD and `llms.txt`).
+Screenshots: `assets/screen-*.webp` (English), `assets/fr/screen-*.webp` (French), 600 px wide, from `Zuno_ios/docs/store-screens/`.
+
 ## French version
 
 Every page has a French copy in `fr/` (same file names). The globe at the top right opens a FR / EN menu that links
