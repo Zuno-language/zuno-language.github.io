@@ -1,6 +1,6 @@
 /* Zuno website — the app's palette (DesignSystem.swift) with the editorial touches of
    christopherbiguet.com: Cormorant Garamond display, light Inter, tracked eyebrows, glass pill nav,
-   reveal-on-scroll (0.9 s, 28 px), Lenis smooth scroll, animated underlines. The page structure is
+   a short reveal-on-scroll (0.24 s, below the fold only), Lenis smooth scroll, animated underlines. The page structure is
    Zuno's own: hero flashcard, sticky daily loop, a line to try, the HSK ladder, principles, pricing. */
 :root {
   --ink: #181A2F;
@@ -66,13 +66,14 @@ img { max-width: 100%; display: block; }
 .pill-btn:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 16px 48px -10px rgba(253, 164, 129, 0.7); }
 .pill-btn svg { width: 18px; height: 18px; }
 
-/* ---------- Reveal on scroll ---------- */
-.reveal {
-  opacity: 0; transform: translateY(28px);
-  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
-  transition-delay: var(--d, 0ms); will-change: opacity, transform;
+/* ---------- Reveal on scroll ----------
+   Content is visible by default (no JS, reduced motion, first screen, anchor jumps). site.js adds
+   .reveal-wait only to elements still below the fold, and they fade in (≤300 ms) while scrolling. */
+.reveal-wait { opacity: 0; transform: translateY(14px); }
+.reveal-wait.is-visible {
+  opacity: 1; transform: none;
+  transition: opacity 0.24s ease-out, transform 0.24s var(--ease); transition-delay: var(--d, 0ms);
 }
-.reveal.is-visible { opacity: 1; transform: none; }
 .blur-in { filter: blur(8px); transform: scale(1.03); transition: filter 0.6s ease, transform 0.6s ease; }
 .blur-in.is-loaded { filter: none; transform: none; }
 
@@ -103,6 +104,8 @@ img { max-width: 100%; display: block; }
 .hero::before { width: 560px; height: 560px; right: -120px; top: 8%; background: radial-gradient(circle, rgba(253, 164, 129, 0.26), transparent 65%); }
 .hero::after { width: 520px; height: 520px; left: -200px; bottom: -120px; background: radial-gradient(circle, rgba(74, 120, 204, 0.22), transparent 65%); }
 .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
+.hero-mark { height: 64px; width: auto; }
+.hero-eyebrow { margin-top: 36px; }
 .hero h1 { font-size: clamp(52px, 7.4vw, 104px); margin: 22px 0 28px; }
 .hero .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; margin-top: 36px; }
 .hero .note { margin-top: 18px; font-size: 14px; color: var(--text-3); }
@@ -182,19 +185,19 @@ section.block { padding: 120px 0; border-top: 1px solid var(--line); }
 .line-verdict.miss b { color: #E26B78; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* ---------- HSK ladder ---------- */
-.ladder { display: grid; grid-template-columns: repeat(9, 1fr); gap: 10px; align-items: end; height: 340px; }
-.rung { position: relative; height: var(--h); border-radius: 14px 14px 4px 4px; border: 1px solid var(--raised); background: linear-gradient(180deg, rgba(55, 65, 92, 0.5), rgba(36, 46, 73, 0.2));
-  display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 14px 4px 12px; transform-origin: bottom; transform: scaleY(0); transition: transform 0.9s var(--ease); }
-.ladder.is-visible .rung { transform: none; }
-.ladder.is-visible .rung:nth-child(2) { transition-delay: 60ms; } .ladder.is-visible .rung:nth-child(3) { transition-delay: 120ms; }
-.ladder.is-visible .rung:nth-child(4) { transition-delay: 180ms; } .ladder.is-visible .rung:nth-child(5) { transition-delay: 240ms; }
-.ladder.is-visible .rung:nth-child(6) { transition-delay: 300ms; } .ladder.is-visible .rung:nth-child(7) { transition-delay: 360ms; }
-.ladder.is-visible .rung:nth-child(8) { transition-delay: 420ms; } .ladder.is-visible .rung:nth-child(9) { transition-delay: 480ms; }
-.rung b { font-family: var(--serif); font-weight: 300; font-size: clamp(26px, 3vw, 44px); line-height: 1; }
-.rung span { font-size: 12px; color: var(--text-3); letter-spacing: 0.04em; }
-.rung.live { background: linear-gradient(180deg, rgba(253, 164, 129, 0.9), rgba(232, 137, 106, 0.75)); border-color: transparent; color: var(--ink); box-shadow: 0 20px 50px -20px rgba(253, 164, 129, 0.6); }
-.rung.live span { color: rgba(24, 26, 47, 0.7); }
+/* ---------- HSK ladder: bar height = words / 1,684 (HSK 6, the largest); count above, level below ---------- */
+.ladder { display: grid; grid-template-columns: repeat(9, 1fr); gap: 10px; align-items: end; height: 360px; }
+.rung { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.rung::before { content: ""; width: 100%; height: max(10px, calc((100% - 70px) * var(--r))); border-radius: 14px 14px 4px 4px;
+  background: linear-gradient(180deg, rgba(253, 164, 129, 0.9), rgba(232, 137, 106, 0.75)); box-shadow: 0 20px 50px -20px rgba(253, 164, 129, 0.6);
+  transform-origin: bottom; }
+.rung span { order: -1; margin-bottom: 8px; font-size: 12px; line-height: 1.3; color: var(--text-2); letter-spacing: 0.02em; white-space: nowrap; }
+.rung b { margin-top: 10px; font-family: var(--serif); font-weight: 300; font-size: clamp(24px, 2.4vw, 34px); line-height: 1; color: var(--cream); }
+.ladder.reveal-wait { opacity: 1; transform: none; }
+.ladder.reveal-wait .rung::before { transform: scaleY(0); }
+.ladder.reveal-wait.is-visible .rung::before { transform: none; transition: transform 0.26s var(--ease); }
+.ladder.reveal-wait.is-visible .rung:nth-child(n+4)::before { transition-delay: 20ms; }
+.ladder.reveal-wait.is-visible .rung:nth-child(n+7)::before { transition-delay: 40ms; }
 .ladder-key { display: flex; flex-wrap: wrap; gap: 14px 32px; margin-top: 28px; font-size: 14px; color: var(--text-2); }
 .ladder-key span { display: inline-flex; align-items: center; gap: 10px; }
 .key { width: 14px; height: 14px; border-radius: 4px; border: 1px solid var(--raised); display: inline-block; }
@@ -284,25 +287,43 @@ footer.site a:hover { color: var(--coral); }
   .loop-step { min-height: 0; opacity: 1; padding: 36px 0 36px 24px; }
   .loop-step::before { transform: scaleY(1); }
   .loop-inline { display: block; position: relative; width: min(240px, 70%); margin-top: 28px; border-width: 8px; border-radius: 34px; }
-  .ladder { height: 260px; gap: 6px; }
-  .rung span { font-size: 10px; }
+  .ladder { height: 280px; gap: 6px; }
+  .rung span { font-size: 10px; letter-spacing: 0; }
+  .rung::before { border-radius: 10px 10px 3px 3px; }
   .principles { grid-template-columns: repeat(2, 1fr); }
   .plans { grid-template-columns: 1fr; }
   .why-head img { width: 120px; }
   .doc-layout { grid-template-columns: 1fr; gap: 0; }
   .toc { display: none; }
 }
+/* Phones: the pill drops "How it works" (the next section anyway) and keeps Levels and FAQ */
+@media (max-width: 660px) { .nav-opt { display: none; } }
 @media (max-width: 600px) {
-  .nav-opt { display: none; }
+  /* Phone hero: compact type so the App Store button and a small app visual both fit the first screen */
+  .hero { padding: 92px 0 56px; min-height: 0; }
+  .hero-grid { gap: 0; }
+  .hero-grid > div:first-child { display: contents; }  /* lets the app visual sit right under the buttons */
+  .hero-grid > * { min-width: 0; }
+  .hero .note { order: 2; margin-top: 4px; }
+  .hero-mark { height: 46px; }
+  .hero-eyebrow { margin: 22px 0 0; }
+  .hero h1 { font-size: 46px; margin: 14px 0 16px; }
+  .hero .lead { margin: 0; }
+  .hero .actions { margin-top: 22px; gap: 16px 24px; }
+  .hero-visual { order: 1; height: 184px; overflow: hidden; margin: 22px -24px 0; padding: 0 24px;
+    -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent); mask-image: linear-gradient(180deg, #000 78%, transparent); }
+  .hero-visual .phone { width: 150px; right: 12%; top: 10px; border-width: 7px; border-radius: 30px; box-shadow: 0 0 0 1px rgba(248, 244, 237, 0.08); animation: float-sm 7s ease-in-out infinite; transform: rotate(4deg); }
+  @keyframes float-sm { 0%, 100% { transform: rotate(4deg); } 50% { transform: translateY(-8px) rotate(3deg); } }
+  .flip { left: 8%; top: 14px; bottom: auto; }
   .principles { grid-template-columns: 1fr; }
-  .flip { width: 160px; height: 190px; }
-  .flip .zh { font-size: 48px; } .flip .en { font-size: 40px; }
+  .flip { width: 132px; height: 158px; }
+  .flip-face { border-radius: 20px; }
+  .flip .zh { font-size: 44px; } .flip .en { font-size: 36px; }
   .line-card { padding: 26px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .reveal, .blur-in { opacity: 1; transform: none; filter: none; transition: none; }
+  .reveal-wait, .blur-in, .ladder .rung::before { opacity: 1; transform: none; filter: none; transition: none; }
   .hero-visual .phone, .flip-inner { animation: none; }
-  .rung { transform: none; transition: none; }
   .loop-step { opacity: 1; }
 }
 
